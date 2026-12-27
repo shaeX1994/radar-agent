@@ -1,0 +1,68 @@
+{
+  "theme": {
+    "id": "classic-blue",
+    "name": "经典蓝",
+    "preset": "经典",
+    "primary": "#0F4C81",
+    "primarySoft": "#F1F6FB",
+    "primaryLine": "#D6E3F0"
+  },
+  "typography": {
+    "font": "serif",
+    "fontStack": "Georgia,'Times New Roman','Songti SC','Noto Serif CJK SC','Source Han Serif SC','SimSun',serif",
+    "monoStack": "'SF Mono',Consolas,Menlo,'Courier New',monospace",
+    "size": 16,
+    "lineHeight": 1.75,
+    "paraSpacing": 1.0,
+    "paraSpacingUnit": "em",
+    "letterSpacing": "0.3px",
+    "titleSize": 19,
+    "subtitleSize": 17,
+    "noteSize": 13
+  },
+  "colors": {
+    "text": "#3A3A3A",
+    "heading": "#1F2937",
+    "muted": "#8A8F99",
+    "divider": "#E5E7EB",
+    "dividerDots": "#BFC8D2",
+    "codeBg": "#F7F8FA",
+    "codeBar": "#EEF0F3",
+    "codeText": "#383A42",
+    "highlightBg": "#DCE9F6"
+  },
+  "inline": {
+    "strongColor": "#0F4C81",
+    "highlightBg": "#DCE9F6",
+    "highlightColor": "#0F4C81"
+  },
+  "link": {
+    "color": "#576B95",
+    "underline": true,
+    "note": "微信蓝；公众号正文外链会被平台拦截，正文不写链接，来源走「阅读原文」"
+  },
+  "quote": {
+    "background": "follow-theme",
+    "backgroundColor": "#F1F6FB",
+    "borderColor": "#0F4C81",
+    "borderWidth": 4
+  },
+  "codeBlock": {
+    "mac": true,
+    "dots": ["#FF5F56", "#FFBD2E", "#27C93F"],
+    "radius": 8
+  },
+  "layout": {
+    "maxWidth": 677,
+    "sidePadding": 10
+  },
+  "footer": {
+    "divider": true,
+    "lines": [
+      "**持续记录 AI 在真实业务场景中的落地可能。**",
+      "分享一手信息的整理与思考，从具体需求出发，调研海内外AI工具生态",
+      "",
+      "觉得内容有帮助，欢迎点击上方蓝字**关注**本号，或**转发**给同样在关注 AI 落地的朋友。"
+    ]
+  }
+}

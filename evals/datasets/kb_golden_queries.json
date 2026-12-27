@@ -1,0 +1,185 @@
+{
+  "version": "1",
+  "description": "Phase 1 知识库检索黄金验证集（覆盖 MAP.md 6 大分类，源自设计细则 #15）",
+  "pass_gates": {
+    "min_top3_hit_rate": 0.90,
+    "q1_must_hit_top_k": 2,
+    "max_low_actionability_rate": 0.0,
+    "max_release_announcement_rate": 0.05,
+    "min_completeness_rate": 1.0,
+    "max_hybrid_p95_ms": 12000,
+    "max_lexical_p95_ms": 1500
+  },
+  "queries": [
+    {
+      "id": "Q01",
+      "query": "如何执行长时间任务",
+      "category": "Agent 架构",
+      "tags": ["Harness", "Agent Architecture", "异常恢复"],
+      "top_k_target": 2,
+      "rationale": "核心标杆题：验证长程 Harness / 解耦大脑与双手 / 后台持久执行排 Top-2，且解耦架构标杆卡稳定在 Top-3，压过泛谈卡片及模型公告",
+      "expected_patterns": [
+        "decoupling-brain-from-hands",
+        "managed-agents",
+        "background-execution",
+        "temporal",
+        "解耦大脑与双手"
+      ],
+      "must_hit_patterns": [
+        "decoupling-brain-from-hands",
+        "managed-agents",
+        "解耦大脑与双手"
+      ],
+      "must_hit_top_k": 3
+    },
+    {
+      "id": "Q02",
+      "query": "什么时候应该把多 Agent 合并回单 Agent 循环",
+      "category": "Agent 架构",
+      "tags": ["Single/Multi-Agent", "Agent Loop", "Subagent", "架构演进"],
+      "top_k_target": 3,
+      "rationale": "单/多 Agent 取舍与演进线命中",
+      "expected_patterns": [
+        "fold-subagents-into-main-loop",
+        "multi-agent-architecture",
+        "slim-loop-not-mega-prompt",
+        "子 Agent 折回主循环",
+        "多 Agent 与单 Agent"
+      ]
+    },
+    {
+      "id": "Q03",
+      "query": "如何避免多轮工具调用中的上下文腐烂（Context Rot）和窗口溢出",
+      "category": "上下文与记忆",
+      "tags": ["Context Engineering", "上下文压缩", "渐进式披露"],
+      "top_k_target": 3,
+      "rationale": "Context Engineering / 上下文压缩与非破坏性上下文管理",
+      "expected_patterns": [
+        "effective-context-engineering",
+        "context-editing",
+        "decoupling-brain-from-hands",
+        "writing-effective-tools-for-agents",
+        "fold-subagents-into-main-loop",
+        "long-context",
+        "上下文"
+      ]
+    },
+    {
+      "id": "Q04",
+      "query": "怎么设计给 Agent 用的工具接口和 MCP 工具描述，降低调用错误率",
+      "category": "工具与任务编排",
+      "tags": ["Function Calling", "MCP", "Prompt Engineering"],
+      "top_k_target": 3,
+      "rationale": "Function Calling / MCP 工具设计原则",
+      "expected_patterns": [
+        "writing-effective-tools-for-agents",
+        "writing-tools-for-agents",
+        "code-execution-with-mcp",
+        "advanced-tool-use",
+        "function-calling",
+        "tool-retrieval",
+        "工具设计原则"
+      ]
+    },
+    {
+      "id": "Q05",
+      "query": "如何给 Agent 构建端到端评测（Eval）体系并防止模型作弊或过拟合",
+      "category": "质量与可靠性",
+      "tags": ["Evals", "Guardrails"],
+      "top_k_target": 3,
+      "rationale": "Evals / LLM-as-judge / Eval Awareness",
+      "expected_patterns": [
+        "eval-awareness-opus-browsecomp",
+        "governed-self-evolving-ai-patterns",
+        "how-teams-evaluate-new-models",
+        "writing-effective-tools-for-agents",
+        "eval",
+        "评测"
+      ]
+    },
+    {
+      "id": "Q06",
+      "query": "生产环境里怎么给 Coding Agent 或工具调用做权限隔离、防提示词注入和凭证保护",
+      "category": "质量与可靠性",
+      "tags": ["Guardrails", "人机协作", "安全隔离"],
+      "top_k_target": 3,
+      "rationale": "Guardrails / 沙箱隔离 / 自动审批 / 凭证隔离",
+      "expected_patterns": [
+        "claude-code-auto-mode-classifier",
+        "decoupling-brain-from-hands",
+        "codex",
+        "sandbox",
+        "agent-hooks",
+        "agent-credentials",
+        "agent-environment",
+        "权限审批",
+        "沙箱",
+        "凭证"
+      ]
+    },
+    {
+      "id": "Q07",
+      "query": "Agent 跨会话的长期记忆应该怎么分层设计（写入、整理、检索）",
+      "category": "上下文与记忆",
+      "tags": ["长期记忆", "Context Engineering"],
+      "top_k_target": 3,
+      "rationale": "长期记忆 / 外部持久化三层分工",
+      "expected_patterns": [
+        "components-of-agent-memory",
+        "claudes-memory-works-everywhere",
+        "Agent 记忆的三层分工",
+        "memory"
+      ]
+    },
+    {
+      "id": "Q08",
+      "query": "怎么在保证效果的前提下显著降低 Agent 的 Token 成本和首字延迟（TTFT）",
+      "category": "质量与可靠性",
+      "tags": ["成本与延迟", "渐进式披露"],
+      "top_k_target": 3,
+      "rationale": "成本与延迟 / Prompt Caching / 渐进式披露 / 决策模型降本",
+      "expected_patterns": [
+        "decoupling-brain-from-hands",
+        "decision-models-with-a2ui",
+        "fold-subagents-into-main-loop",
+        "context-editing",
+        "上下文编辑",
+        "caching",
+        "prompt_caching",
+        "TTFT",
+        "token"
+      ]
+    },
+    {
+      "id": "Q09",
+      "query": "AI 研发工作流（SDLC）在团队落地时，怎么选切入点和设计人工审批节点",
+      "category": "AI 应用实践",
+      "tags": ["AI Coding", "软件开发", "Human-in-the-loop", "企业应用"],
+      "top_k_target": 3,
+      "rationale": "AI Coding / 软件开发 / Human-in-the-loop 分级审批",
+      "expected_patterns": [
+        "ai-native-sdlc-getting-started",
+        "claude-code-auto-mode-classifier",
+        "AI 原生研发流程",
+        "sdlc"
+      ]
+    },
+    {
+      "id": "Q10",
+      "query": "确定性 Workflow 与自主 Agent 的适用边界怎么划清",
+      "category": "工具与任务编排",
+      "tags": ["Workflow", "Agent Architecture", "Single/Multi-Agent"],
+      "top_k_target": 3,
+      "rationale": "Workflow / Agent Architecture 编排与治理取舍",
+      "expected_patterns": [
+        "decision-models-with-a2ui",
+        "multi-agent-political-economy-governance",
+        "governed-self-evolving-ai-patterns",
+        "fold-subagents-into-main-loop",
+        "workflow",
+        "决策模型",
+        "规定性规则"
+      ]
+    }
+  ]
+}

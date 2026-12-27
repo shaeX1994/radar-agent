@@ -1,0 +1,39 @@
+# Model routing tiers and approximate pricing (USD per 1M tokens)
+# Used by core/llm.py and core/tracer.py for deterministic cost auditing.
+
+tiers:
+  fast:
+    provider: deepseek
+    model: deepseek-chat
+    use_cases:
+      - evidence_screening
+      - topic_dedup
+      - listwise_rerank
+      - title_optimization
+  strong:
+    provider: gemini
+    model: gemini-2.5-pro
+    use_cases:
+      - article_writing
+      - reflection_revision
+      - fact_checking
+
+pricing_per_1m_tokens_usd:
+  deepseek-chat:
+    input: 0.27
+    output: 1.10
+  deepseek-reasoner:
+    input: 0.55
+    output: 2.19
+  gemini-2.5-flash:
+    input: 0.15
+    output: 0.60
+  gemini-2.5-pro:
+    input: 1.25
+    output: 10.00
+  mock-fast:
+    input: 0.10
+    output: 0.40
+  mock-strong:
+    input: 1.00
+    output: 4.00
