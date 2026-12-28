@@ -20,7 +20,7 @@
 
 ### 1.2 核心建设目标
 在 `radar-agent/` 内打造一个**架构清晰、可离线复现、带完整评测与观测数据**的生产级 Agent 工程：
-- **架构原则**：**LangGraph 薄编排层 + 纯 Python 零框架耦合核心层**（不用 LangChain 黑盒全家桶，保持对 Prompt、重试、JSON 容错、Token 计费的 100% 掌控）。
+- **架构原则**：**LangGraph 薄编排层 + 纯 Python 零框架耦合核心层**（保持对 Prompt、重试、JSON 容错、Token 计费的 100% 掌控）。
 - **资产复用原则**：直接迁移并标准化复用原项目已验证的 `skills/`、`config/prompts/`、`kb_search.py` 混合检索算法与 `guardrails` 防幻觉规则。
 - **生产交付标准**：提供一键离线 Demo、完整单元测试与评测套件、量化对比报告、架构决策记录（ADR）与线上故障兜底设计。
 
