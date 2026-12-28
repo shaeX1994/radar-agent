@@ -78,7 +78,7 @@ flowchart TB
 | 维度 | 选型方案 | 取舍理由 |
 |---|---|---|
 | **编排框架** | **LangGraph (`StateGraph` + `SqliteSaver` + `interrupt`)** | 精准解决 4 个状态机痛点：有环自纠（Reflection）、断点续跑、HITL 人工审批挂起/恢复、强类型 State 流转。 |
-| **LLM 调用层** | **自研纯 Python 异步客户端（`httpx.AsyncClient` + Pydantic）** | 拒绝 LangChain 黑盒封装：便于精准控制 DeepSeek / Gemini 多模型路由、自定义 JSON 宽容解析、密钥脱敏与逐次 Token/Cost 精确记账。 |
+| **LLM 调用层** | **自研纯 Python 异步客户端（`httpx.AsyncClient` + Pydantic）** | 便于精准控制 DeepSeek / Gemini 多模型路由、自定义 JSON 宽容解析、密钥脱敏与逐次 Token/Cost 精确记账。 |
 | **RAG 检索层** | **SQLite FTS5 + Embedding + RRF + 时间衰减（带 Floor）+ Listwise Rerank** | 零外部向量库运维成本；支持跨语种同义词桥接与离线纯词法降级，保证无网/API 故障时仍可用。 |
 | **输出协议** | **YAML Front Matter + Markdown 正文（替代大段 JSON）** | 解决长文本 Markdown 在 JSON 中频繁因双引号/换行符转义失败的生产级痛点。 |
 | **防幻觉机制** | **证据包隔离（`evidence.md`）+ 确定性数字正则校验 + LLM Fact-Check** | 写作节点禁止联网、只能读取证据包；成稿出现证据包外的新数字直接触发确定性拦截或回滚。 |
